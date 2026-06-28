@@ -1,0 +1,53 @@
+jailsystem - Configuration for the Gabz Bolingbroke Prison MLO
+=================================================================
+
+These coordinates belong to the "Gabz Bolingbroke Prison" MLO
+(part of the Gabz map package, replaces the vanilla Bolingbroke at the
+same location, https://fivem.gabzv.com/package/4724793).
+
+Requirement: The Gabz Prison MLO must be started as its own resource
+BEFORE jailsystem (e.g. ensure gabz_prison or whatever you named it),
+otherwise the interior won't be loaded and the teleport will land "in the void".
+
+------------------------------------------------------------------
+Replace the Config.JailLocations and Config.ReleaseLocation block
+in your config.lua with the following:
+------------------------------------------------------------------
+
+Config.JailLocations = {
+    { coords = vector3(1767.07, 2498.49, 45.74), heading = 299.67 }, -- Cell 1
+    { coords = vector3(1763.95, 2496.63, 45.74), heading = 299.67 }, -- Cell 2
+    { coords = vector3(1760.80, 2494.82, 45.74), heading = 299.67 }, -- Cell 3
+    { coords = vector3(1754.55, 2491.20, 45.74), heading = 299.67 }, -- Cell 4
+    { coords = vector3(1751.38, 2489.34, 45.74), heading = 299.67 }, -- Cell 5
+    { coords = vector3(1748.22, 2487.55, 45.74), heading = 299.67 }, -- Cell 6
+}
+
+Config.ReleaseLocation = {
+    coords  = vector3(1848.13, 2586.05, 45.67),
+    heading = 269.5,
+}
+
+------------------------------------------------------------------
+Additional optional points of interest inside the Gabz MLO
+(in case you need them for other resources / future expansion):
+------------------------------------------------------------------
+
+Yard (common area):                  vector4(1765.67, 2565.91, 45.56, 1.5)
+Canteen (shop area):                  vector4(1786.19, 2557.77, 45.62, 0.5)
+Workshop / work spot:                 vector4(1669.21, 2566.56, 45.56, 270.0)
+Main entrance (outside, by the gate): vector4(1845.90, 2585.87, 45.67, 272.25)
+Middle area (e.g. for events):        vector4(1693.33, 2569.51, 45.55, 123.5)
+
+------------------------------------------------------------------
+Note
+------------------------------------------------------------------
+
+- The jailsystem teleport only uses x/y/z + heading, so "vector4" and
+  "vector3 + heading" are equivalent. If you copy any "vector4" values
+  above, convert them like this:
+
+      vector4(x, y, z, h)  ->  { coords = vector3(x, y, z), heading = h }
+
+- With multiple entries in Config.JailLocations, a cell is picked at
+  random when a player is jailed (see pickJailLocation() in server/main.lua).
